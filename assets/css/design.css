@@ -1,0 +1,1032 @@
+@charset "UTF-8";
+/* ============================================================================
+ design.css — 高級車ブランド風デザイン（差分追加・既存CSSは変更しない）
+ 参考の実測（2026-12-03）：Porsche Cayenne / Genesis GV80 / Lexus RX
+   - 地は墨、文字は生成り、差し色はブランド赤を小面積だけ
+   - 見出しは細字（300）、英字ラベルは Jost 大文字・字間 0.3em
+   - CTA は文字リンク＋線、または細い枠線
+ JS が無くても成立する静的なデザイン。動きは effects.css / effects.js 側。
+============================================================================ */
+:root {
+  --ink: #0B0B0C;
+  --ink-2: #141416;
+  --ink-3: #1C1C1F;
+  --paper: #F2F0EB;
+  --paper-dim: rgba(242, 240, 235, .62);
+  --line: rgba(255, 255, 255, .14);
+  --line-strong: rgba(255, 255, 255, .4);
+  --accent: #A0203F;
+  --accent-dark: #7E1931;
+  --light: #ECEAE4;
+  --light-ink: #1B1B1D;
+  --en: "Jost", "Noto Sans JP", sans-serif;
+  --ease-expo: cubic-bezier(.19, 1, .22, 1);
+}
+
+/* ---------- 全体 ---------- */
+html, body { background: var(--ink); }
+body {
+  color: var(--paper);
+  font-weight: 300;
+  letter-spacing: .04em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+main { padding-top: 0; }                 /* ヒーローは透明ヘッダーの下から始める */
+.container { max-width: 1200px; }
+.section { padding: 140px 0; }
+@media (max-width: 767px) {
+  .section { padding: 88px 0; }
+}
+
+/* ---------- ヘッダー：ヒーロー上では透明、スクロールで墨のガラス ---------- */
+.header {
+  height: 88px;
+  background: rgba(11, 11, 12, .92);
+  border-bottom: 1px solid var(--line);
+  transition: background-color .6s var(--ease-expo), border-color .6s var(--ease-expo), height .6s var(--ease-expo);
+}
+html.js-header .header:not(.is-solid) {
+  background: rgba(11, 11, 12, 0);
+  border-bottom-color: rgba(255, 255, 255, 0);
+}
+html.js-header .header.is-solid {
+  height: 72px;
+  background: rgba(11, 11, 12, .82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.header_nav { border-top: 1px solid var(--line); }
+.header_menu a {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .12em;
+}
+.header_access { column-gap: 28px; }
+@media (max-width: 1200px) {
+  .header,
+  html.js-header .header.is-solid { height: 56px; }
+  .header_hamburger { background: transparent; }
+  .header_menu {
+    top: 56px;
+    background: var(--ink);
+  }
+  .header_nav-list { gap: 36px; }
+  .header_menu a { font-size: 15px; }
+  /* メニューを開いたらヘッダーも不透明に */
+  .is-spMenuOpen .header { background: var(--ink) !important; }
+}
+
+/* ナビ：ホバーで下線が伸びる（PC） */
+@media (min-width: 1201px) {
+  .header_nav-item a {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    padding-bottom: 4px;
+    transition: background-size .5s var(--ease-expo), opacity .5s var(--ease-expo);
+  }
+  .header_nav-item a:hover { background-size: 100% 1px; }
+}
+
+/* ---------- ヒーロー：画面いっぱい・車名は左下 ---------- */
+/* 既存の base.css は1行目の文字列のせいで box-sizing 指定が無効になっているため、ここで明示する */
+.section_mv,
+.mv_container { box-sizing: border-box; }
+.section_mv {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  padding: 0 60px 72px;
+  background-color: var(--ink);
+}
+/* 上（ヘッダーの可読性）と下（車名の可読性）を暗くする */
+.section_mv::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 11, 12, .55) 0%, rgba(11, 11, 12, 0) 20%, rgba(11, 11, 12, 0) 52%, rgba(11, 11, 12, .78) 100%);
+}
+.mv_container {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+.mv_container h2 img { margin-bottom: 0; }
+@media (min-width: 1101px) {
+  .mv-reserve {
+    outline: 1px solid var(--line-strong);
+    outline-offset: 6px;
+  }
+}
+@media (max-width: 767px) {
+  .section_mv {
+    min-height: 560px;
+    padding: 84px 20px 96px;
+  }
+  .section_mv::after {
+    background: linear-gradient(180deg, rgba(11, 11, 12, .7) 0%, rgba(11, 11, 12, 0) 38%, rgba(11, 11, 12, 0) 60%, rgba(11, 11, 12, .7) 100%);
+  }
+}
+
+/* ---------- セクション見出し：英字の小見出し → 和文（細字） ---------- */
+.title_section {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 300;
+  text-align: center;
+}
+.title_section::before {
+  content: "";
+  order: 0;
+  display: block;
+  width: 1px;
+  height: 56px;
+  margin-bottom: 24px;
+  background: linear-gradient(180deg, rgba(160, 32, 63, 0), var(--accent));
+}
+.title_section-en {
+  order: 1;
+  font-family: var(--en);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+.title_section-jp {
+  order: 2;
+  margin-top: 14px;
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: .14em;
+}
+.title_news .title_section-en { color: rgba(27, 27, 29, .6); }
+@media (max-width: 767px) {
+  .title_section::before { height: 40px; margin-bottom: 18px; }
+  .title_section-jp { font-size: 26px; letter-spacing: .1em; }
+}
+
+/* ---------- 共通のCTA：細い枠線＋字間、ホバーでブランド赤 ---------- */
+.list_link {
+  width: 320px;
+  height: 60px;
+  padding: 0 28px;
+  margin-top: 72px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  transition: background-color .5s var(--ease-expo), border-color .5s var(--ease-expo);
+}
+.list_link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.list_link .link_text {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .2em;
+}
+.list_link .link_text img { transition: transform .5s var(--ease-expo); }
+.list_link:hover .link_text img { transform: translateX(6px); }
+@media (max-width: 767px) {
+  .list_link { width: auto; margin-left: 20px; margin-right: 20px; }
+}
+
+/* ---------- コンセプト：走行動画の帯＋細い明朝 ---------- */
+.concept_container {
+  display: flex;
+  align-items: center;
+  min-height: 80vh;
+  padding-bottom: 0;
+  background-color: var(--ink);
+}
+.concept_container::before {
+  background: linear-gradient(90deg, rgba(11, 11, 12, .94) 0%, rgba(11, 11, 12, .62) 42%, rgba(11, 11, 12, 0) 78%);
+}
+.concept_text-area {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 120px 60px;
+}
+.concept-title,
+.features_list-title,
+.features_list-text,
+.concept_text {
+  text-wrap: balance;      /* 1文字だけ次の行に落ちる改行を防ぐ */
+  line-break: strict;
+}
+.concept-title {
+  display: block;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: .08em;
+}
+.concept_text {
+  padding-top: 36px;
+  font-size: 15px;
+  line-height: 2.1;
+  color: var(--paper-dim);
+}
+.concept-list_link {
+  display: inline-flex;
+  width: auto;
+  margin-top: 56px;
+  padding: 0 0 14px;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
+  transition: background-size .6s var(--ease-expo);
+}
+.concept-list_link:hover {
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 100% 1px no-repeat;
+  color: var(--paper);
+}
+.concept-list_link:hover svg path { stroke: #fff; }
+.concept-link_text {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  gap: 40px;
+}
+@media (max-width: 767px) {
+  /* スマホは文字が動画の光の上に重なるので、全体を暗くして読みやすくする */
+  .concept_container::before {
+    background: linear-gradient(180deg, rgba(11, 11, 12, .88) 0%, rgba(11, 11, 12, .72) 60%, rgba(11, 11, 12, .55) 100%);
+  }
+}
+@media (max-width: 1100px) {
+  .concept_text-area { padding: 96px 20px; }
+  .concept-list_link { width: auto; }
+}
+
+/* ---------- 価格・グレード：ショールームのスポットライトに1台 ---------- */
+.bg_specifications {
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(180deg, rgba(11, 11, 12, .55) 0%, rgba(11, 11, 12, .1) 30%, rgba(11, 11, 12, .65) 80%, var(--ink) 100%),
+    url("../images/top/hf-showroom.jpg");
+  background-image:
+    linear-gradient(180deg, rgba(11, 11, 12, .55) 0%, rgba(11, 11, 12, .1) 30%, rgba(11, 11, 12, .65) 80%, var(--ink) 100%),
+    image-set(url("../images/top/hf-showroom.jpg") 1x, url("../images/top/hf-showroom@2x.jpg") 2x);
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+}
+@media (max-width: 767px) {
+  .bg_specifications {
+    background-image:
+      linear-gradient(180deg, rgba(11, 11, 12, .55) 0%, rgba(11, 11, 12, .1) 30%, rgba(11, 11, 12, .65) 80%, var(--ink) 100%),
+      url("../images/top/sp-hf-showroom.jpg");
+  }
+}
+.specifications_list { margin-top: 64px; }
+/* 中央の1台だけを主役に。左右は暗く・小さく */
+.specifications_list .slick-slide {
+  opacity: .32;
+  transform: scale(.88);
+  transition: opacity .9s var(--ease-expo), transform .9s var(--ease-expo);
+}
+.specifications_list .slick-slide.slick-center {
+  opacity: 1;
+  transform: none;
+}
+.specifications_list-item a {
+  padding: 48px 36px 44px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 100%);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.car-title { font-family: var(--en); }
+.car-title-main {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: .04em;
+}
+.car-title-sub { font-size: 13px; color: var(--paper-dim); margin-left: 4px; }
+.car-tag { margin: 14px 0 20px; }
+.car-tag p {
+  font-family: var(--en);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .16em;
+  padding: 2px 10px;
+  border-color: var(--line-strong);
+}
+.specifications-text span { font-size: 13px; letter-spacing: .08em; color: var(--paper-dim); }
+.specifications-text p { font-size: 12px; color: var(--paper-dim); }
+.specifications-number { margin-top: 6px; }
+.specifications-number span {
+  font-family: var(--en);
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: .02em;
+  line-height: 1.2;
+}
+.specifications-number p { font-size: 13px; color: var(--paper-dim); }
+.specifications_list-item-block {
+  gap: 72px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.specifications_list-item-block .specifications-number span { font-size: 34px; }
+@media (max-width: 767px) {
+  .specifications_list-item a { padding: 36px 24px; }
+  .car-title-main { font-size: 26px; }
+  .specifications-number span { font-size: 36px; }
+  .specifications_list-item-block { gap: 48px; }
+  .specifications_list-item-block .specifications-number span { font-size: 28px; }
+}
+/* スライダーの矢印・ドットを細く */
+.slick-dots li button:before { color: var(--paper); font-size: 8px; opacity: .3; }
+.slick-dots li.slick-active button:before { color: var(--paper); opacity: 1; }
+.news_list .slick-dots li button:before,
+.news_list .slick-dots li.slick-active button:before { color: var(--light-ink); font-size: 8px; }
+
+/* ---------- 特徴：大きな写真パネル（PCでは重なっていくギャラリー） ---------- */
+.features_list {
+  display: block;
+  margin-top: 72px;
+  counter-reset: feature;
+}
+.features_list li {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 78vh;
+  margin-bottom: 24px;
+  padding: 56px;
+  justify-content: flex-end;
+  gap: 28px;
+  counter-increment: feature;
+  background-color: var(--ink-2);
+  background-position: center center;
+}
+.features_list li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 11, 12, .1) 0%, rgba(11, 11, 12, 0) 40%, rgba(11, 11, 12, .82) 100%);
+}
+.features_list li > * { position: relative; z-index: 1; }
+.features_list-item-area::before {
+  content: "0" counter(feature) " / 03";
+  display: block;
+  margin-bottom: 18px;
+  font-family: var(--en);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .3em;
+  color: var(--paper-dim);
+}
+.features_list-title {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 40px;
+  font-weight: 300;
+  letter-spacing: .12em;
+  margin-bottom: 14px;
+}
+.features_list-text {
+  max-width: 34em;
+  font-size: 15px;
+  line-height: 2;
+  color: rgba(242, 240, 235, .78);
+}
+.features-list_link { justify-content: flex-start; }
+.features-list_link span {
+  width: auto;
+  height: auto;
+  padding: 0 0 12px;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  background: linear-gradient(var(--paper), var(--paper)) left bottom / 0 1px no-repeat;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  transition: background-size .6s var(--ease-expo);
+}
+.features-list_link span::after { content: "→"; margin-left: 40px; font-family: var(--en); }
+.features-list_link span:hover {
+  background: linear-gradient(var(--paper), var(--paper)) left bottom / 100% 1px no-repeat;
+  color: var(--paper);
+}
+@media (max-width: 767px) {
+  .features_list li {
+    min-height: 72vh;
+    padding: 32px 24px;
+    margin-bottom: 12px;
+  }
+  .features_list-title { font-size: 28px; }
+  .features_list-text { font-size: 14px; }
+  .features-list_link span { width: auto; }
+}
+
+/* ---------- オプション：バナーを大きく、ホバーでゆっくり寄る ---------- */
+.banner {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.banner img {
+  display: block;
+  transition: transform 1.6s var(--ease-expo);
+}
+.banner:hover img { transform: scale(1.035); }
+
+/* ---------- お知らせ：明るい生成りの帯でリズムを付ける ---------- */
+.bg_news {
+  background: var(--light);
+  color: var(--light-ink);
+}
+.title_news { color: var(--light-ink); }
+.news_list-item figure { color: var(--light-ink); }
+.news_list-item picture { display: block; overflow: hidden; }
+.news_photo { transition: transform 1.6s var(--ease-expo); }
+.news_list-item:hover .news_photo { transform: scale(1.04); }
+.news_date {
+  font-family: var(--en);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  color: rgba(27, 27, 29, .6);
+}
+.news_item a { color: var(--light-ink); }
+.bg_news .list_link { border-color: rgba(27, 27, 29, .35); }
+.bg_news .list_link .link_text { color: var(--light-ink); }
+.bg_news .list_link .link_text img { filter: invert(1); }
+.bg_news .list_link:hover { background: var(--light-ink); border-color: var(--light-ink); }
+.bg_news .list_link:hover .link_text { color: var(--paper); }
+.bg_news .list_link:hover .link_text img { filter: none; }
+
+/* ---------- フッター：来場予約を主役に ---------- */
+.footer { background: var(--ink); }
+.footercta-list-link {
+  height: 160px;
+  gap: 80px;
+  font-size: 17px;
+  letter-spacing: .2em;
+  background: var(--ink-2);
+  border-top: 1px solid var(--line);
+  transition: background-color .5s var(--ease-expo);
+}
+.footercta-list-item:first-child .footercta-list-link { background: var(--accent); border-top-color: var(--accent); }
+.footercta-list-item:first-child .footercta-list-link:hover { background: var(--accent-dark); }
+.footercta-list-item:not(:first-child) .footercta-list-link:hover { background: var(--ink-3); }
+.footercta-list-item:not(:first-child) { border-left-color: var(--line); }
+.footer_contents { border-top-color: var(--line); }
+.footer_nav-item { font-size: 13px; letter-spacing: .1em; }
+.footer_nav-item a { color: var(--paper-dim); transition: color .4s var(--ease-expo); }
+.footer_nav-item a:hover { color: var(--paper); }
+.sns span { font-family: var(--en); font-size: 12px; letter-spacing: .3em; color: var(--paper-dim); }
+.footer_copyright { font-size: 12px; letter-spacing: .12em; color: var(--paper-dim); }
+
+/* スマホの固定バー：墨地＋来場予約だけ赤 */
+@media (max-width: 1100px) {
+  .sp-homebar { background: rgba(11, 11, 12, .94); border-top: 1px solid var(--line); }
+  .sp-homebar_list-item:first-child { background: var(--accent); }
+  .sp-homebar_list-item:not(:first-child) { border-left-color: var(--line); }
+  .sp-homebar_list-item-link { letter-spacing: .12em; }
+}
+
+/* ---------- キーボード操作のフォーカス表示（暗い地でも明るい地でも見える二重リング） ---------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--accent);
+}
+
+/* 特徴セクションの地も墨にそろえる（既存は #292929） */
+.bg_features { background: var(--ink); }
+
+/* ============================================================================
+   v3 リニューアル（試乗予約への導線＋性能とメリット）
+   参考の実測：Bentley Bentayga のヘッダー（左ナビ／中央ロゴ／右に枠線の試乗CTA）
+============================================================================ */
+
+/* ---------- 共通ボタン ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  height: 56px;
+  padding: 0 32px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  text-decoration: none;
+  transition: background-color .5s var(--ease-expo), color .5s var(--ease-expo), border-color .5s var(--ease-expo);
+}
+.btn--primary {
+  background: var(--paper);
+  border: 1px solid var(--paper);
+  color: var(--ink);
+}
+.btn--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.btn--ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--paper);
+}
+.btn--ghost:hover {
+  border-color: var(--paper);
+  background: rgba(255, 255, 255, .08);
+}
+
+/* ---------- ヘッダー：左ナビ／中央ロゴ／右に資料請求＋試乗予約 ---------- */
+.header {
+  box-sizing: border-box;   /* base.css の先頭行が壊れていて全体が content-box のため、ここで明示（右端の試乗予約が96pxはみ出していた） */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 32px;
+  height: 96px;
+  padding: 0 48px;
+}
+html.js-header .header.is-solid { height: 72px; }
+.header_logo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  margin: 0;
+}
+.header_logo img {
+  display: block;
+  width: auto;
+  height: 40px;
+  transition: height .6s var(--ease-expo);
+}
+html.js-header .header.is-solid .header_logo img { height: 34px; }
+.header_nav {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: none;
+}
+.header_nav-list { display: flex; gap: 28px; margin: 0; flex-direction: row; }
+.header_nav-item a {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  color: var(--paper);
+  text-decoration: none;
+}
+.header_access {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: auto;
+  height: auto;
+}
+.header_access-link {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  color: var(--paper);
+  text-decoration: none;
+  transition: opacity .4s var(--ease-expo);
+}
+.header_access-link:hover { opacity: .65; }
+.header_access-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 22px;
+  border: 1px solid rgba(242, 240, 235, .7);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .18em;
+  color: var(--paper);
+  text-decoration: none;
+  transition: background-color .5s var(--ease-expo), color .5s var(--ease-expo), border-color .5s var(--ease-expo);
+}
+.header_access-cta:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.header_hamburger { display: none; }
+.header_menu { display: none; }
+
+/* 狭い画面：左に MENU、中央にロゴ、右に試乗予約。メニューは全画面で開く */
+@media (max-width: 1200px) {
+  .header,
+  html.js-header .header.is-solid {
+    height: 64px;
+    padding: 0 16px;
+    column-gap: 12px;
+  }
+  .header_nav { display: none; }
+  .header_logo img,
+  html.js-header .header.is-solid .header_logo img { height: 30px; }
+  .header_access-link { display: none; }
+  .header_access-cta { height: 34px; padding: 0 14px; font-size: 12px; }
+
+  .header_hamburger {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    display: grid;
+    grid-template-columns: 22px auto;
+    grid-template-rows: 4px 4px;
+    row-gap: 5px;
+    column-gap: 12px;
+    align-content: center;
+    width: auto;
+    height: 44px;
+    padding: 0 4px;
+    background: transparent;
+    border: none;
+    color: var(--paper);
+    cursor: pointer;
+  }
+  .header_hamburger span {
+    position: static;
+    display: block;
+    width: 22px;
+    height: 1px;
+    margin: 0;
+    background: var(--paper);
+    transform-origin: 50% 50%;
+    transition: transform .5s var(--ease-expo);
+  }
+  .header_hamburger span:nth-child(1) { grid-column: 1; grid-row: 1; align-self: end; }
+  .header_hamburger span:nth-child(2) { display: none; }
+  .header_hamburger span:nth-child(3) { grid-column: 1; grid-row: 2; align-self: start; }
+  .header_hamburger-label {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    font-family: var(--en);
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: .3em;
+  }
+  .is-spMenuOpen .header_hamburger span:nth-child(1) { opacity: 1; transform: translateY(4.5px) rotate(45deg); }
+  .is-spMenuOpen .header_hamburger span:nth-child(3) { opacity: 1; transform: translateY(-4.5px) rotate(-45deg); }
+
+  /* 全画面メニュー（backdrop-filter があると position:fixed が枠に閉じ込められるため、開いている間は外す） */
+  .is-spMenuOpen .header {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .header_menu,
+  .is-spMenuOpen .header_menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    inset: 0;
+    top: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 112px 28px 96px;
+    background: var(--ink);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s var(--ease-expo), visibility .6s var(--ease-expo);
+  }
+  .is-spMenuOpen .header_menu { opacity: 1; visibility: visible; }
+  .header_menu-list { counter-reset: menu; display: flex; flex-direction: column; gap: 4px; }
+  .header_menu-item { counter-increment: menu; border-bottom: 1px solid var(--line); }
+  .header_menu-item a {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 18px 0;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: .12em;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .header_menu-item a::before {
+    content: "0" counter(menu);
+    font-family: var(--en);
+    font-size: 12px;
+    letter-spacing: .2em;
+    color: var(--paper-dim);
+  }
+  .header_menu-cta { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
+  .header_menu-cta .btn { width: 100%; }
+  /* base.css が content-box のため、全画面メニューと中身の幅をここで揃える */
+  .header_menu,
+  .header_menu-cta .btn { box-sizing: border-box; }
+  .header_menu-list,
+  .header_menu-cta { width: 100%; max-width: 560px; }
+  .is-spMenuOpen .header_menu { align-items: stretch; }
+}
+@media (max-width: 767px) {
+  .header_access-cta { display: none; }  /* スマホは画面下の固定バーに試乗予約がある */
+}
+
+/* ヒーロー右下の CTA（.mv-cta）は 2026-12-04 に削除（予約・資料請求はヘッダーと画面下の固定バーから） */
+
+/* ---------- 特徴：Higgsfield で生成した写真に差し替え ---------- */
+.features_list .features_list-item {
+  background-image: url("../images/top/hf-feat-interior.jpg");
+  background-image: image-set(url("../images/top/hf-feat-interior.jpg") 1x, url("../images/top/hf-feat-interior@2x.jpg") 2x);
+}
+.features_list .features_list-item2 {
+  background-image: url("../images/top/hf-feat-connect.jpg");
+  background-image: image-set(url("../images/top/hf-feat-connect.jpg") 1x, url("../images/top/hf-feat-connect@2x.jpg") 2x);
+}
+.features_list .features_list-item3 {
+  background-image: url("../images/top/hf-feat-safety.jpg");
+  background-image: image-set(url("../images/top/hf-feat-safety.jpg") 1x, url("../images/top/hf-feat-safety@2x.jpg") 2x);
+}
+.features_list li { background-size: cover; background-position: center center; }
+@media (max-width: 767px) {
+  .features_list .features_list-item { background-image: url("../images/top/sp-hf-feat-interior.jpg"); }
+  .features_list .features_list-item2 { background-image: url("../images/top/sp-hf-feat-connect.jpg"); }
+  .features_list .features_list-item3 { background-image: url("../images/top/sp-hf-feat-safety.jpg"); }
+}
+
+/* ---------- ショールーム：スポットライトの下に3Dの車＋性能の数字＋試乗予約 ---------- */
+.bg_specifications { padding-bottom: 96px; }
+.showroom { position: relative; margin-top: 8px; }
+.showroom_stage {
+  position: relative;
+  height: min(62vh, 600px);
+  min-height: 360px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.showroom_poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity .8s var(--ease-expo);
+  pointer-events: none;
+}
+.showroom_stage.is-ready .showroom_poster { opacity: 0; }
+.showroom_stage model-viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+  outline: none;
+}
+.showroom_stage model-viewer:focus-visible { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 5px var(--accent); }
+.showroom_ui {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.showroom_hint {
+  font-size: 12px;
+  letter-spacing: .2em;
+  color: var(--paper-dim);
+}
+.showroom_hint::before { content: "⟲"; margin-right: 10px; font-family: var(--en); }
+.showroom_colors { display: flex; gap: 20px; }
+.showroom_color {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+  background: none;
+  border: none;
+  font-family: var(--en);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  cursor: pointer;
+  transition: color .4s var(--ease-expo);
+}
+.showroom_color::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .35);
+  transition: box-shadow .4s var(--ease-expo);
+}
+.showroom_color:hover,
+.showroom_color.is-active { color: var(--paper); }
+.showroom_color.is-active::before { box-shadow: 0 0 0 1px var(--paper), 0 0 0 5px rgba(242, 240, 235, .18); }
+
+.showroom_spec {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 48px;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.showroom_spec > * { min-width: 0; max-width: 100%; }
+.showroom_name .car-title { justify-content: flex-start; }
+.showroom_name .car-tag { justify-content: flex-start; margin: 12px 0 0; }
+.showroom_numbers { display: flex; justify-content: center; gap: 56px; }
+.showroom_numbers .specifications_list-item { display: flex; flex-direction: column; gap: 6px; }
+.showroom_numbers .specifications-text { display: block; }
+.showroom_numbers .specifications-text small { margin-left: 4px; font-size: 12px; color: var(--paper-dim); }
+.showroom_numbers .specifications-number { justify-content: flex-start; margin: 0; }
+.showroom_numbers .specifications_list-item:not(:first-child) .specifications-number span { font-size: 40px; }
+.showroom_cta { display: flex; flex-direction: column; gap: 12px; }
+.showroom_cta .btn { width: 100%; box-sizing: border-box; }
+.showroom_cta .list_link { width: 260px; height: 56px; margin: 0; }
+.showroom_credit {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(242, 240, 235, .45);
+}
+.showroom_credit a { color: inherit; text-decoration: underline; }
+@media (max-width: 1100px) {
+  .showroom_spec { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 32px; }
+  .showroom_name .car-title,
+  .showroom_name .car-tag { justify-content: center; }
+  .showroom_numbers { flex-wrap: wrap; gap: 28px 40px; }
+  .showroom_numbers .specifications_list-item { align-items: center; }
+  .showroom_cta { width: 100%; max-width: 360px; }
+  .showroom_cta .list_link { width: 100%; }
+}
+@media (max-width: 767px) {
+  .showroom_stage { height: 46vh; min-height: 300px; }
+  .showroom_ui { flex-direction: column; gap: 4px; bottom: -8px; }
+  .showroom_numbers .specifications_list-item:first-child { width: 100%; }
+}
+
+/* ---------- オプション：画像＋HTMLの文字（焼き込みバナーから置き換え） ---------- */
+.option-feature {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  color: var(--paper);
+  text-decoration: none;
+}
+.option-feature_media,
+.option-feature_media img { display: block; width: 100%; }
+.option-feature_media img {
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  transition: transform 1.6s var(--ease-expo);
+}
+.option-feature:hover .option-feature_media img { transform: scale(1.035); }
+.option-feature_body {
+  position: absolute;
+  top: 50%;
+  right: 64px;
+  transform: translateY(-50%);
+  text-align: right;
+}
+.option-feature_en {
+  font-family: var(--en);
+  font-size: 12px;
+  letter-spacing: .32em;
+  color: var(--paper-dim);
+}
+.option-feature_title {
+  margin: 16px 0 32px;
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: .12em;
+}
+.option-feature_link {
+  display: inline-flex;
+  gap: 40px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 13px;
+  letter-spacing: .2em;
+  background: linear-gradient(var(--paper), var(--paper)) left bottom / 0 1px no-repeat;
+  transition: background-size .6s var(--ease-expo);
+}
+.option-feature_link::after { content: "→"; font-family: var(--en); }
+.option-feature:hover .option-feature_link { background-size: 100% 1px; }
+@media (max-width: 767px) {
+  .option-feature_media img { aspect-ratio: 4 / 5; }
+  .option-feature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 11, 12, 0) 40%, rgba(11, 11, 12, .85) 100%);
+  }
+  .option-feature_body { top: auto; bottom: 28px; left: 24px; right: 24px; transform: none; text-align: left; z-index: 1; }
+  .option-feature_title { font-size: 22px; margin: 10px 0 20px; }
+}
+
+/* ---------- フッター・スマホ固定バー：ピクトグラムをやめて文字と矢印だけに ---------- */
+.footercta-list-link img,
+.sp-homebar_list-link img { display: none; }
+.footercta-list-link span::after { content: "→"; margin-left: 40px; font-family: var(--en); }
+.sp-homebar_list-link { gap: 0; }
+
+/* オプション見出し：スマホは意味の切れ目で改行（「オ／プション」の泣き別れ防止） */
+.sp-only-br { display: none; }
+@media (max-width: 767px) { .sp-only-br { display: inline; } }
+
+/* ---------- ショールーム v4：写真と3Dを同じ枠に重ね、車をスポットライトの床に立たせる ---------- */
+/* 写真は枠の幅を基準に拡大し、スポットライトの中心（写真の高さ61%）が枠の62%に来るよう固定 */
+.bg_specifications { background-image: none; }
+.showroom_stage {
+  width: 100%;
+  max-width: 1600px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  margin: 24px auto 0;
+  overflow: hidden;
+  background-color: var(--ink);
+  background-image: image-set(url("../images/top/hf-showroom.jpg") 1x, url("../images/top/hf-showroom@2x.jpg") 2x);
+  background-size: 170% auto;
+  background-position: 50% 62%;
+  background-repeat: no-repeat;
+  /* 四辺を墨色に溶かす（セクションの背景とつなぐ） */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+/* 3Dは枠いっぱい。上下の位置は車の接地点がスポットの中心に来るよう少し下げる */
+.showroom_stage model-viewer,
+.showroom_poster {
+  inset: auto;
+  left: 0;
+  top: var(--car-shift, 0px);
+  width: 100%;
+  height: 100%;
+}
+.showroom_poster { object-fit: cover; }
+.showroom_ui { bottom: 7%; }
+@media (max-width: 767px) {
+  .showroom_stage {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+    background-image: url("../images/top/sp-hf-showroom.jpg");
+    background-size: 150% auto;
+    background-position: 50% 62%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%);
+  }
+  .showroom_ui { bottom: 4%; flex-direction: column; gap: 8px; }
+}
+
+/* 床の映り込み（磨いた黒い床）。本体より下に置き、操作は本体だけ */
+.showroom_stage .showroom_mirror {
+  transform: scaleY(-1);
+  opacity: .32;
+  pointer-events: none;
+  -webkit-mask-image: var(--mirror-mask);
+  mask-image: var(--mirror-mask);
+}
+
+/* ショールーム v5：three.js の canvas（写真も canvas 内に描く） */
+.showroom_stage .showroom_canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  outline: none;
+  opacity: 0;
+  transition: opacity .8s var(--ease-expo);
+}
+.showroom_stage.is-ready .showroom_canvas { opacity: 1; }
+.showroom_stage.is-dragging .showroom_canvas { cursor: grabbing; }
+.showroom_stage .showroom_canvas:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
+.showroom_stage .showroom_poster { top: 0; }
+
+/* タブレット幅：車名がヘッダーのロゴに重ならないよう上に余白 */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .section_mv { padding-top: 124px; }
+}

@@ -1,0 +1,314 @@
+@charset "UTF-8";
+/* ============================================================================
+ effects.css — スクロール演出（差分追加）
+ すべてのルールは html.fx-on（JSが動き、reduced-motion でない時だけ付与）配下。
+ JSやCDNが読めない環境では一切効かず、元の表示のまま。
+ イージング署名： power2.out = cubic-bezier(.25,.46,.45,.94)
+============================================================================ */
+
+/* Lenis 推奨設定 */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- ヒーロー（Apple式シーケンス） ---------- */
+html.fx-on .section_mv {
+  position: relative;
+  overflow: hidden;
+}
+html.fx-on .fx-mv-car {
+  position: absolute;
+  inset: 0;
+  background: inherit;          /* 親の背景画像・位置・サイズ（PC/SP）を継承 */
+  padding: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: 62% 68%;    /* 車のフロント付近を軸に寄る */
+  will-change: transform;
+}
+html.fx-on .mv_container { z-index: 1; }
+
+/* Higgsfield で既存ヒーロー写真から生成したループ動画（写真の層の中に重ね、同じ拡大を受ける） */
+.fx-mv-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;  /* 既存の背景位置と揃える */
+}
+@media (max-width: 767px) {
+  .fx-mv-video { object-position: 62% center; }  /* 縦長でも車が中央に来る位置 */
+}
+
+/* 価格・グレード情報（既存カードの値をJSで複製して表示） */
+.fx-mv-spec {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  color: #FFFFFF;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .45);
+  pointer-events: none;
+  /* 白い車体の上でも読めるよう、左から消えていく暗い下敷き */
+  margin-left: -28px;
+  padding: 20px 64px 22px 28px;
+  background: linear-gradient(90deg, rgba(24, 24, 24, .62) 0%, rgba(24, 24, 24, .45) 60%, rgba(24, 24, 24, 0) 100%);
+}
+.fx-mv-spec_name {
+  font-family: "Jost", sans-serif;
+  font-size: 34px;
+  font-weight: 300;
+  letter-spacing: .04em;
+  line-height: 1.3;
+}
+.fx-mv-spec_name small { font-size: 16px; margin-left: 4px; }
+.fx-mv-spec_list {
+  display: flex;
+  gap: 48px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .5);
+}
+.fx-mv-spec_label { display: block; font-size: 13px; letter-spacing: 1px; }
+.fx-mv-spec_value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: "Jost", sans-serif;
+  font-weight: 300;
+  font-size: 34px;
+  letter-spacing: 2px;
+  line-height: 1.4;
+}
+.fx-mv-spec_value small { font-size: 15px; letter-spacing: 0; }
+
+@media (max-width: 1100px) {
+  .fx-mv-spec { top: 0; bottom: auto; }
+}
+@media (max-width: 767px) {
+  .fx-mv-spec_name { font-size: 24px; }
+  .fx-mv-spec_name small { font-size: 12px; }
+  .fx-mv-spec_list { flex-wrap: wrap; gap: 10px 28px; margin-top: 12px; padding-top: 12px; }
+  .fx-mv-spec_list > div:first-child { width: 100%; }
+  .fx-mv-spec_label { font-size: 12px; }
+  .fx-mv-spec_value { font-size: 24px; }
+  .fx-mv-spec_value small { font-size: 12px; }
+}
+
+/* ---------- 価格・グレード：カードの3Dチルト（--rx/--ry はJSがマウス位置から設定） ---------- */
+html.fx-on .specifications_list-item {
+  perspective: 900px;
+}
+html.fx-on .specifications_list-item a {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translateY(var(--lift, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .5s cubic-bezier(.25, .46, .45, .94),
+              box-shadow .5s cubic-bezier(.25, .46, .45, .94);
+}
+html.fx-on .specifications_list-item a:hover {
+  --lift: -4px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .45);
+}
+/* 車の写真だけ手前に浮かせて奥行きを出す */
+html.fx-on .specifications_list-item a picture {
+  display: block;
+  transform: translateZ(36px);
+  transition: transform .5s cubic-bezier(.25, .46, .45, .94);
+}
+/* マウス位置に追従する光の反射 */
+html.fx-on .specifications_list-item a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, 0) 55%);
+  opacity: 0;
+  transition: opacity .5s cubic-bezier(.25, .46, .45, .94);
+}
+html.fx-on .specifications_list-item a:hover::after { opacity: 1; }
+
+/* slick-list の overflow:hidden で浮いた上端・影が切れないよう、余白を足して相殺（レイアウトは不変） */
+html.fx-on .specifications_list .slick-list {
+  padding-top: 8px;
+  margin-top: -8px;
+  padding-bottom: 24px;
+  margin-bottom: -24px;
+}
+
+/* ---------- 特徴：画像の弱いパララックス ---------- */
+html.fx-on .fx-parallax {
+  position: relative;
+  overflow: hidden;
+}
+html.fx-on .fx-parallax > :not(.fx-parallax-bg):not(.fx-stack-shade) {
+  position: relative;
+  z-index: 1;
+}
+html.fx-on .fx-parallax-bg {
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  left: 0;
+  right: 0;
+  background: inherit;
+  padding: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* WebGL のホバー揺らぎ（パララックス層の中に重ねるので一緒に動く） */
+.fx-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- コンセプト：夜の走行ループ動画（既存のグラデーションの下に敷く） ---------- */
+html.fx-on .concept_container.fx-has-video { overflow: hidden; }
+.fx-concept-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;  /* 既存の背景位置と揃える */
+  z-index: 0;
+}
+
+/* ============================================================
+   高級車ブランド風の演出部品
+   ============================================================ */
+/* ヒーロー：車名は枠の下からせり上がる */
+html.fx-on .mv_container h2 { overflow: clip; }
+html.fx-on .mv_container h2 picture { display: block; }
+
+/* スクロールの合図（下中央、細い線が上から下へ流れる） */
+.fx-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.fx-scroll span {
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: rgba(242, 240, 235, .7);
+}
+.fx-scroll i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 56px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .2);
+}
+.fx-scroll i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: #F2F0EB;
+  animation: fx-scroll-line 2.4s cubic-bezier(.76, 0, .3, 1) infinite;
+}
+@keyframes fx-scroll-line {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+@media (max-width: 767px) {
+  .fx-scroll { display: none; }  /* スマホは下に固定バーがあるため出さない */
+}
+
+/* 行マスク（ディセンダが切れないよう上下に余白を足して相殺） */
+.fx-mask {
+  display: block;
+  overflow: clip;
+  padding: .12em 0;
+  margin: -.12em 0;
+}
+.fx-line { display: block; }
+
+/* 見出しの縦線：上から伸びる */
+html.fx-on .title_section::before {
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 1.4s cubic-bezier(.19, 1, .22, 1);
+}
+html.fx-on .title_section.is-in::before { transform: none; }
+
+/* 特徴（PC）：重なっていくパネル。後のパネルほど手前 */
+/* ピン留め中はパネルが pin-spacer に包まれるので、順番は nth-child ではなくクラス名で指定 */
+.features_list .features_list-item { z-index: 1; }
+.features_list .features_list-item2 { z-index: 2; }
+.features_list .features_list-item3 { z-index: 3; }
+html.fx-on .fx-stack-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #0B0B0C;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* マーキー：既存のコピーを大きく流す */
+.fx-marquee {
+  overflow: hidden;
+  padding: 64px 0;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+  background: #0B0B0C;
+}
+.fx-marquee__inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: max-content;
+  white-space: nowrap;
+}
+.fx-marquee__en {
+  font-family: "Jost", sans-serif;
+  font-size: clamp(56px, 8vw, 128px);
+  font-weight: 300;
+  letter-spacing: .04em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 240, 235, .38);
+}
+.fx-marquee__jp {
+  font-size: clamp(14px, 1.4vw, 20px);
+  letter-spacing: .24em;
+  color: rgba(242, 240, 235, .62);
+}
+.fx-marquee i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #A0203F;
+}
+@media (max-width: 767px) {
+  .fx-marquee { padding: 36px 0; }
+  .fx-marquee__inner { gap: 28px; }
+}
+
+/* ヒーロー：スクロール連動のコマ送り（canvas） */
+.fx-mv-seq {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

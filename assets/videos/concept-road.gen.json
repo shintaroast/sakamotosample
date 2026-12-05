@@ -1,0 +1,9 @@
+{
+  "file": "concept-road.mp4",
+  "made": "2026-12-04",
+  "method": "ffmpeg compositing only (no new AI generation)",
+  "source": "assets/images/top/concept-night@2x.jpg (the concept section's existing poster still)",
+  "steps": ["road area flows toward the direction of travel (two offset copies cross-faded, car held still by an elliptical mask)", "tail-light streaks drawn along the existing light-trail lines", "slow camera drift (4% crop, sine), 6 s seamless loop, 1920x1080, 25 fps, no audio"],
+  "scripts": "ai-hub/out/jarvis/20261204-231003/work/skm_flow.py, skm_concept.py",
+  "replaces": "assets/videos/concept-night.mp4 (kept, no longer referenced)"
+}

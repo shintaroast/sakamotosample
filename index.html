@@ -1,8 +1,8 @@
-
 <!doctype html>
 <html lang="ja">
 <head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
 	<meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
 	<meta name="description" content="進化し続けたハイクラス新SUV車">
 
@@ -12,18 +12,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script> 
 
   <script type="text/javascript" src="assets/js/slick/slick.min.js" defer></script>
   <script type="text/javascript" src="assets/js/slick/slick.js" defer></script>
 
   <script src="assets/js/common.js" defer></script>
+  <!-- 演出（差分追加）: GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.22/dist/lenis.min.js" defer></script>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+  <script src="assets/js/effects.js" defer></script>
+  <script src="assets/js/sections.js" defer></script>
   <link href="assets/js/slick/slick.css" rel="stylesheet" type="text/css">
   <link href="assets/js/slick/slick-theme.css" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="assets/css/reset.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/common.css">
   <link rel="stylesheet" href="assets/css/top.css">
+  <link rel="stylesheet" href="assets/css/effects.css">
+  <link rel="stylesheet" href="assets/css/design.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
 	<link rel="icon" href="assets/images/common/favicon.png" type="image/x-icon">
 	<link rel="apple-touch-icon" href="assets/images/common/touch.png">
 	<meta property="og:title" content="サカモト自動車">
@@ -39,34 +50,44 @@
 
 <body>
   <header class="header">
-    <h1 class="header_logo">
-      <a href="https://h-hfl.jp"><img src="assets/images/common/header_logo.svg" alt="サカモト自動車">
-      </a>
-    </h1>
-    <button class="header_hamburger" type="button" id="js-hamburger">
+    <button class="header_hamburger" type="button" id="js-hamburger" aria-controls="js-menu" aria-expanded="false" aria-label="メニュー">
       <span></span>
       <span></span>
       <span></span>
+      <em class="header_hamburger-label" aria-hidden="true">MENU</em>
     </button>
-    <div class="header_menu">
-      <div class="header_access">
-        <a class="header_accsess-list" href="https://h-hfl.jp/reserve"><img class="header_cta" src="assets/images/common/reservation.svg" alt="">
-          <span>来場予約</span>
-        </a>
-        <a class="header_accsess-list" href="https://h-hfl.jp/contact"><img class="header_cta" src="assets/images/common/pamphlet.svg" alt="">
-          <span>資料請求</span>
-        </a>
-      </div>
-      <nav class="header_nav">
-        <ul class="header_nav-list">
+    <nav class="header_nav" aria-label="主要メニュー">
+      <ul class="header_nav-list">
           <li class="header_nav-item"><a href="https://h-hfl.jp/specifications">価格・グレード</a></li>
           <li class="header_nav-item"><a href="https://h-hfl.jp/exteior">外観・内装</a></li>
           <li class="header_nav-item"><a href="https://h-hfl.jp/function">機能性</a></li>
           <li class="header_nav-item"><a href="https://h-hfl.jp/safe">安全装備</a></li>
           <li class="header_nav-item"><a href="https://h-hfl.jp/option">オプション</a></li>
           <li class="header_nav-item"><a href="https://h-hfl.jp/news">お知らせ</a></li>
+      </ul>
+    </nav>
+    <h1 class="header_logo">
+      <a href="https://h-hfl.jp"><img src="assets/images/common/header_logo.svg" alt="サカモト自動車"></a>
+    </h1>
+    <div class="header_access">
+      <a class="header_access-link" href="https://h-hfl.jp/contact">資料請求</a>
+      <a class="header_access-cta" href="https://h-hfl.jp/reserve">試乗予約</a>
+    </div>
+    <div class="header_menu" id="js-menu">
+      <nav class="header_menu-nav" aria-label="メニュー">
+        <ul class="header_menu-list">
+          <li class="header_menu-item"><a href="https://h-hfl.jp/specifications">価格・グレード</a></li>
+          <li class="header_menu-item"><a href="https://h-hfl.jp/exteior">外観・内装</a></li>
+          <li class="header_menu-item"><a href="https://h-hfl.jp/function">機能性</a></li>
+          <li class="header_menu-item"><a href="https://h-hfl.jp/safe">安全装備</a></li>
+          <li class="header_menu-item"><a href="https://h-hfl.jp/option">オプション</a></li>
+          <li class="header_menu-item"><a href="https://h-hfl.jp/news">お知らせ</a></li>
         </ul>
       </nav>
+      <div class="header_menu-cta">
+        <a class="btn btn--primary" href="https://h-hfl.jp/reserve">試乗予約</a>
+        <a class="btn btn--ghost" href="https://h-hfl.jp/contact">資料請求</a>
+      </div>
     </div>
   </header>
   <main>
@@ -78,365 +99,232 @@
             <img src="assets/images/top/mv_title.svg" alt="進化し続けたハイクラス新SUV車">
           </picture>
         </h2>
-        <div class="mv-reserve" id="js_floatingBanner_close">
-          <button type="button" class="batsu_btn"></button>
-          <a class="mv-reserve_link" href="https://h-hfl.jp/reserve">
-              <picture>
-                  <source media="(max-width:767px)" srcset="assets/images/top/sp-mv-reserve.jpg 1x, assets/images/top/sp-mv-reserve@2x.jpg 2x">
-                  <img src="assets/images/top/mv-reserve.jpg" srcset="assets/images/top/mv-reserve.jpg 1x, assets/images/top/mv-reserve@2x.jpg 2x" alt="来場予約">
-              </picture>
-          </a>
-        </div>
       </div>
     </div>
-    <div class="concept_container">
-        <div class="concept_text-area">
-          <div class="concept_container-text">
-            <div class="concept_container-text-area">
-              <span class="concept-title">ラグジュアリーで爽快な乗り心地を楽しむために。</span>
-              <p class="concept_text">極上の快適さとスリルが融合し、安全に走行を楽しめる<br>カーライフをお楽しみください。</p>
-            </div>
+    <section class="concept" id="concept" aria-label="コンセプト">
+      <div class="concept_stage">
+        <div class="concept_media" aria-hidden="true"></div>
+        <div class="concept_shade" aria-hidden="true"></div>
+        <div class="container concept_inner">
+          <p class="concept_eyebrow">Concept</p>
+          <ol class="concept_slides">
+          <li class="concept_slide" data-i="0">
+            <p class="concept_copy"><span class="nb">ラグジュアリーで</span><br><span class="nb">爽快な乗り心地を</span><span class="nb">楽しむために。</span></p>
+            <p class="concept_lead">極上の快適さとスリルが融合し、安全に走行を楽しめるカーライフをお楽しみください。</p>
+          </li>
+          <li class="concept_slide" data-i="1">
+            <p class="concept_copy"><span class="nb">静けさは、</span><br><span class="nb">いちばんの</span><span class="nb">贅沢になる。</span></p>
+            <p class="concept_lead">静粛性を突き詰めたキャビンが街の喧騒を遠ざけ、会話も音楽も、ありのままに響かせます。</p>
+          </li>
+          <li class="concept_slide" data-i="2">
+            <p class="concept_copy"><span class="nb">踏み込むたび、</span><br><span class="nb">景色が軽やかに</span><span class="nb">流れ出す。</span></p>
+            <p class="concept_lead">モーターとエンジンが生む滑らかな加速で、合流も坂道も、思い描いたとおりに。</p>
+          </li>
+          <li class="concept_slide" data-i="3">
+            <p class="concept_copy"><span class="nb">どんな道も、</span><br><span class="nb">安心で満たして走る。</span></p>
+            <p class="concept_lead">夜道でも雨の日でも、運転支援がそっと寄り添い、乗る人すべてを見守ります。</p>
+          </li>
+          </ol>
+          <div class="concept_foot">
+            <p class="concept_count" aria-hidden="true"><span class="concept_count-now">01</span> / 04</p>
+            <a class="concept_link" href="https://h-hfl.jp/concept">コンセプトへ<svg xmlns="http://www.w3.org/2000/svg" width="16.818" height="16.818" viewBox="0 0 16.818 16.818" aria-hidden="true"><path d="M0,0H11.392V11.392" transform="translate(8.055 0.354) rotate(45)" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
           </div>
-          <!--<div class="concept-list_link">
-            <a href="https://h-hfl.jp/concept" class="concept-link_text">コンセプトへ<img src="assets/images/common/link_arrow.svg" alt=""></a>
-          </div>-->
-          <a class="concept-list_link" href="https://h-hfl.jp/concept">
-            <span class="concept-link_text">
-              コンセプトへ
-              <svg xmlns="http://www.w3.org/2000/svg" width="16.818" height="16.818" viewBox="0 0 16.818 16.818">
-                <path id="パス_39" data-name="パス 39" d="M0,0H11.392V11.392" transform="translate(8.055 0.354) rotate(45)" fill="none" stroke="#fff" stroke-width="1"/>
-              </svg>
-            </span>
-          </a>
         </div>
-    </div>
-    <section class="section bg_specifications">
+      </div>
+    </section>
+    <section class="feat" id="features" aria-labelledby="feat-heading">
+      <div class="feat_stage">
+        <div class="feat_media" aria-hidden="true"></div>
+        <div class="feat_shade" aria-hidden="true"></div>
+        <div class="container feat_inner">
+          <h3 class="feat_heading" id="feat-heading"><span class="feat_heading-en">Features</span><span class="feat_heading-jp">SMTの特徴</span></h3>
+          <ol class="feat_list">
+          <li class="feat_item" data-i="0" id="feat-1">
+            <picture class="feat_img">
+              <source media="(max-width:767px)" srcset="assets/images/top/sp-hf-feat-01.jpg">
+              <img src="assets/images/top/hf-feat-01.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <div class="feat_body">
+              <p class="feat_num"><span>01</span> / 04</p>
+              <h4 class="feat_name">外観<span class="feat_en">Exterior</span></h4>
+              <p class="feat_lead">感性を刺激する、力強く端正なボディ。</p>
+              <p class="feat_text">低く構えたフロントと伸びやかなルーフライン。光を受けるたびに表情を変える面構成が、走る姿を際立たせます。</p>
+              <a class="feat_link" href="https://h-hfl.jp/exteior">詳しくはこちら</a>
+            </div>
+          </li>
+          <li class="feat_item" data-i="1" id="feat-2">
+            <picture class="feat_img">
+              <source media="(max-width:767px)" srcset="assets/images/top/sp-hf-feat-02.jpg">
+              <img src="assets/images/top/hf-feat-02.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <div class="feat_body">
+              <p class="feat_num"><span>02</span> / 04</p>
+              <h4 class="feat_name">内装<span class="feat_en">Interior</span></h4>
+              <p class="feat_lead">洗練を極めた、ラグジュアリーな空間。</p>
+              <p class="feat_text">上質なレザーとキルティングのシートが体を包み、柔らかな光が乗る人をくつろぎへと導きます。</p>
+              <a class="feat_link" href="https://h-hfl.jp/exteior">詳しくはこちら</a>
+            </div>
+          </li>
+          <li class="feat_item" data-i="2" id="feat-3">
+            <picture class="feat_img">
+              <source media="(max-width:767px)" srcset="assets/images/top/sp-hf-feat-03.jpg">
+              <img src="assets/images/top/hf-feat-03.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <div class="feat_body">
+              <p class="feat_num"><span>03</span> / 04</p>
+              <h4 class="feat_name">機能性<span class="feat_en">Function</span></h4>
+              <p class="feat_lead">SMT CONNECT 連携で、もっと便利に。</p>
+              <p class="feat_text">ナビゲーションも音楽も、指先ひとつで。スマートフォンと連携し、出発前から快適な車内を整えます。</p>
+              <a class="feat_link" href="https://h-hfl.jp/function">詳しくはこちら</a>
+            </div>
+          </li>
+          <li class="feat_item" data-i="3" id="feat-4">
+            <picture class="feat_img">
+              <source media="(max-width:767px)" srcset="assets/images/top/sp-hf-feat-04.jpg">
+              <img src="assets/images/top/hf-feat-04.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <div class="feat_body">
+              <p class="feat_num"><span>04</span> / 04</p>
+              <h4 class="feat_name">安全装備<span class="feat_en">Safety</span></h4>
+              <p class="feat_lead">運転を心から楽しむための、最新の安全装備。</p>
+              <p class="feat_text">夜道や雨の日も、周囲を見守る運転支援が危険を早く知らせ、落ち着いた運転を支えます。</p>
+              <a class="feat_link" href="https://h-hfl.jp/safe">詳しくはこちら</a>
+            </div>
+          </li>
+          </ol>
+          <ol class="feat_tabs" aria-label="特徴の項目">
+            <li><a class="feat_tab" href="#feat-1" data-i="0"><span class="feat_tab-num">01</span><span class="feat_tab-name">外観</span><span class="feat_tab-bar" aria-hidden="true"><i></i></span></a></li>
+            <li><a class="feat_tab" href="#feat-2" data-i="1"><span class="feat_tab-num">02</span><span class="feat_tab-name">内装</span><span class="feat_tab-bar" aria-hidden="true"><i></i></span></a></li>
+            <li><a class="feat_tab" href="#feat-3" data-i="2"><span class="feat_tab-num">03</span><span class="feat_tab-name">機能性</span><span class="feat_tab-bar" aria-hidden="true"><i></i></span></a></li>
+            <li><a class="feat_tab" href="#feat-4" data-i="3"><span class="feat_tab-num">04</span><span class="feat_tab-name">安全装備</span><span class="feat_tab-bar" aria-hidden="true"><i></i></span></a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="section bg_specifications" id="showroom">
       <div class="container">
         <h3 class="title_section">
           <span class="title_section-jp">価格・グレード</span>
           <span class="title_section-en">Price and Grade</span>
         </h3>
       </div>
-        <div class="specifications_list slider">
-          <div class="specifications_list-item">
-              <a href="https://h-hfl.jp/specifications">
-                <div class="car-title">
-                  <span class="car-title-main">SMT:HEV X</span>
-                  <p class="car-title-sub">[FF]</p>
-                </div>
-                <div class="car-tag">
-                  <p>HEV</p>
-                  <p>SMT CONNECT</p>
-                </div>
-                <picture>
-                  <source media="(max-width:767px)" srcset="assets/images/common/sp-hfl-type-a.png 1x, assets/images/common/sp-hfl-type-a@2x.png 2x">
-                  <img src="assets/images/common/hfl-type-a.png" srcset="assets/images/common/hfl-type-a.png 1x, assets/images/common/hfl-type-a@2x.png 2x" alt="車の写真">
-                </picture>
-                <div>
-                  <div class="specifications-text">
-                    <span>全国メーカー希望小売価格</span>
-                    <p>(消費税込み)</p>
-                  </div>
-                  <div class="specifications-number">
-                    <span>5,300,000</span>
-                    <p>円</p>
-                  </div>
-                </div>
-                <div class="specifications_list-item-block">
-                  <div>
-                    <div class="specifications-text">
-                      <span>WLTCモード燃費</span>
-                    </div>
-                    <div class="specifications-number">
-                      <span>15.5</span>
-                      <p>km/L</p>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="specifications-text">
-                      <span>乗車定員</span>
-                    </div>
-                    <div class="specifications-number">
-                      <span>5</span>
-                      <p>名</p>
-                    </div>
-                  </div>
-                </div>
-              </a>
-          </div>
-          <div class="specifications_list-item">
-              <a href="https://h-hfl.jp/specifications">
-                <div class="car-title">
-                  <span class="car-title-main">SMT:HEV X</span>
-                  <p class="car-title-sub">[FF]</p>
-                </div>
-                <div class="car-tag">
-                  <p>HEV</p>
-                  <p>SMT CONNECT</p>
-                </div>
-                <picture>
-                  <source media="(max-width:767px)" srcset="assets/images/common/sp-hfl-type-a.png 1x, assets/images/common/sp-hfl-type-a@2x.png 2x">
-                  <img src="assets/images/common/hfl-type-a.png" srcset="assets/images/common/hfl-type-a.png 1x, assets/images/common/hfl-type-a@2x.png 2x" alt="車の写真">
-                </picture>
-                <div>
-                  <div class="specifications-text">
-                    <span>全国メーカー希望小売価格</span>
-                    <p>(消費税込み)</p>
-                  </div>
-                  <div class="specifications-number">
-                    <span>5,300,000</span>
-                    <p>円</p>
-                  </div>
-                </div>
-                <div class="specifications_list-item-block">
-                  <div>
-                    <div class="specifications-text">
-                      <span>WLTCモード燃費</span>
-                    </div>
-                    <div class="specifications-number">
-                      <span>15.5</span>
-                      <p>km/L</p>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="specifications-text">
-                      <span>乗車定員</span>
-                    </div>
-                    <div class="specifications-number">
-                      <span>5</span>
-                      <p>名</p>
-                    </div>
-                  </div>
-                </div>
-              </a>
-          </div>
-          <div class="specifications_list-item">
-              <a href="https://h-hfl.jp/specifications">
-                <div class="car-title">
-                  <span class="car-title-main">SMT:HEV X</span>
-                  <p class="car-title-sub">[FF]</p>
-                </div>
-                <div class="car-tag">
-                  <p>HEV</p>
-                  <p>SMT CONNECT</p>
-                </div>
-                <picture>
-                  <source media="(max-width:767px)" srcset="assets/images/common/sp-hfl-type-a.png 1x, assets/images/common/sp-hfl-type-a@2x.png 2x">
-                  <img src="assets/images/common/hfl-type-a.png" srcset="assets/images/common/hfl-type-a.png 1x, assets/images/common/hfl-type-a@2x.png 2x" alt="車の写真">
-                </picture>
-                <div>
-                  <div class="specifications-text">
-                    <span>全国メーカー希望小売価格</span>
-                    <p>(消費税込み)</p>
-                  </div>
-                  <div class="specifications-number">
-                    <span>5,300,000</span>
-                    <p>円</p>
-                  </div>
-                </div>
-                <div class="specifications_list-item-block">
-                  <div>
-                    <div class="specifications-text">
-                      <span>WLTCモード燃費</span>
-                    </div>
-                    <div class="specifications-number">
-                      <span>15.5</span>
-                      <p>km/L</p>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="specifications-text">
-                      <span>乗車定員</span>
-                    </div>
-                    <div class="specifications-number">
-                      <span>5</span>
-                      <p>名</p>
-                    </div>
-                  </div>
-                </div>
-              </a>
-          </div>
-          <div class="specifications_list-item">
-              <a href="https://h-hfl.jp/specifications">
-                <div class="car-title">
-                  <span class="car-title-main">SMT:HEV X</span>
-                  <p class="car-title-sub">[FF]</p>
-                </div>
-                <div class="car-tag">
-                  <p>HEV</p>
-                  <p>SMT CONNECT</p>
-                </div>
-                <picture>
-                  <source media="(max-width:767px)" srcset="assets/images/common/sp-hfl-type-a.png 1x, assets/images/common/sp-hfl-type-a@2x.png 2x">
-                  <img src="assets/images/common/hfl-type-a.png" srcset="assets/images/common/hfl-type-a.png 1x, assets/images/common/hfl-type-a@2x.png 2x" alt="車の写真">
-                </picture>
-                <div>
-                  <div class="specifications-text">
-                    <span>全国メーカー希望小売価格</span>
-                    <p>(消費税込み)</p>
-                  </div>
-                  <div class="specifications-number">
-                    <span>5,300,000</span>
-                    <p>円</p>
-                  </div>
-                </div>
-                <div class="specifications_list-item-block">
-                  <div>
-                    <div class="specifications-text">
-                      <span>WLTCモード燃費</span>
-                    </div>
-                    <div class="specifications-number">
-                      <span>15.5</span>
-                      <p>km/L</p>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="specifications-text">
-                      <span>乗車定員</span>
-                    </div>
-                    <div class="specifications-number">
-                      <span>5</span>
-                      <p>名</p>
-                    </div>
-                  </div>
-                </div>
-              </a>
+      <div class="showroom">
+        <div class="showroom_stage" id="js-showroom" data-model="assets/models/suv.glb">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/images/top/sp-showroom-poster.webp" width="390" height="521">
+            <img class="showroom_poster" src="assets/images/top/showroom-poster.webp" alt="SMT:HEV X（SUV）の外観" width="1440" height="810">
+          </picture>
+          <div class="showroom_ui">
+            <p class="showroom_hint">ドラッグで360°回転</p>
+            <div class="showroom_colors" role="group" aria-label="ボディカラー">
+              <button type="button" class="showroom_color is-active" data-variant="Black" style="--swatch:#0E0F11" aria-pressed="true">Black</button>
+              <button type="button" class="showroom_color" data-variant="Midnight" style="--swatch:#14223F" aria-pressed="false">Midnight</button>
+              <button type="button" class="showroom_color" data-variant="Carmine" style="--swatch:#7A0F1E" aria-pressed="false">Carmine</button>
+            </div>
           </div>
         </div>
-        <div class="container">
-          <a class="list_link" href="https://h-hfl.jp/specifications">
-            <span class="link_text">
-                価格・グレード
-            <img src="assets/images/common/link_arrow.svg" alt="">
-            </span>
-          </a>
+        <div class="showroom_spec container">
+          <div class="showroom_name">
+            <div class="car-title">
+              <span class="car-title-main">SMT:HEV X</span>
+              <p class="car-title-sub">[FF]</p>
+            </div>
+            <div class="car-tag">
+              <p>HEV</p>
+              <p>SMT CONNECT</p>
+            </div>
+          </div>
+          <dl class="showroom_numbers">
+            <div class="specifications_list-item">
+              <dt class="specifications-text"><span>全国メーカー希望小売価格</span><small>(消費税込み)</small></dt>
+              <dd class="specifications-number"><span>5,300,000</span><p>円</p></dd>
+            </div>
+            <div class="specifications_list-item">
+              <dt class="specifications-text"><span>WLTCモード燃費</span></dt>
+              <dd class="specifications-number"><span>15.5</span><p>km/L</p></dd>
+            </div>
+            <div class="specifications_list-item">
+              <dt class="specifications-text"><span>乗車定員</span></dt>
+              <dd class="specifications-number"><span>5</span><p>名</p></dd>
+            </div>
+          </dl>
+          <div class="showroom_cta">
+            <a class="btn btn--primary" href="https://h-hfl.jp/reserve">試乗予約</a>
+            <a class="list_link" href="https://h-hfl.jp/specifications">
+              <span class="link_text">
+                  価格・グレード
+              <img src="assets/images/common/link_arrow.svg" alt="">
+              </span>
+            </a>
+          </div>
         </div>
-    </section>
-    <section class="section bg_features">
-      <div class="container">
-        <h3 class="title_section">
-          <span class="title_section-jp">SMTの特徴</span>
-          <span class="title_section-en">Features</span>
-        </h3>
-        <ul class="features_list">
-          <li class="features_list-item">
-              <div class="features_list-item-area">
-                <h4 class="features_list-title">外観・内装</h4>
-                <p class="features_list-text">感性を刺激する力強いボディ、洗練を極めたラグジュアリーな空間</p>
-              </div>
-                <a class="features-list_link" href="https://h-hfl.jp/exteior">
-                  <span>詳しくはこちら</span>
-                </a>
-          </li>
-          <li class="features_list-item2">
-              <div class="features_list-item-area">
-                <h4 class="features_list-title">機能性</h4>
-                <p class="features_list-text">SMT CONNECT連携でより便利に</p>
-              </div>
-              <a class="features-list_link" href="https://h-hfl.jp/exteior">
-                <span>詳しくはこちら</span>
-              </a>
-          </li>
-          <li class="features_list-item3">
-              <div class="features_list-item-area">
-                <h4 class="features_list-title">安全装備</h4>
-                <p class="features_list-text">運転を心から楽しむために最新の安全装備</p>
-              </div>
-              <a class="features-list_link" href="https://h-hfl.jp/exteior">
-                <span>詳しくはこちら</span>
-              </a>
-          </li>
-        </ul>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <a href="https://h-hfl.jp/option">
-        <picture class="banner">
-          <source media="(max-width:767px)" srcset="assets/images/top/sp-option-banner.jpg 1x, assets/images/top/sp-option-banner@2x.jpg 2x">
-          <img src="assets/images/top/option-banner.jpg" srcset="assets/images/top/option-banner.jpg 1x, assets/images/top/option-banner@2x.jpg 2x" alt="バナー">
-        </picture>
+        <a class="option-feature" href="https://h-hfl.jp/option">
+          <picture class="option-feature_media">
+            <source media="(max-width:767px)" srcset="assets/images/top/sp-hf-option.jpg">
+            <img src="assets/images/top/hf-option.jpg" srcset="assets/images/top/hf-option.jpg 1x, assets/images/top/hf-option@2x.jpg 2x" alt="" width="1600" height="686">
+          </picture>
+          <div class="option-feature_body">
+            <p class="option-feature_en">SAKAMOTO SMT</p>
+            <p class="option-feature_title">快適なドライブを<br class="sp-only-br">叶えるオプション</p>
+            <span class="option-feature_link">詳しくはこちら</span>
+          </div>
         </a>
       </div>
     </section>
     <section class="section bg_news">
+      <div class="container">
       <h3 class="title_section title_news">
         <span class="title_section-jp">お知らせ</span>
         <span class="title_section-en">News</span>
       </h3>
-      <div class="news_list slider">
-        <div class="news_list-item">
-            <figure>
-              <picture>
-                <source media="(max-width:767px)" srcset="assets/images/common/sp-news.jpg 1x, assets/images/common/sp-news@2x.jpg 2x">
-                <img class="news_photo" src="assets/images/common/news.jpg" srcset="assets/images/common/news.jpg 1x, assets/images/common/news@2x.jpg 2x" alt="">
+      </div>
+      <div class="container">
+        <ul class="news_cards">
+          <li class="news_card">
+            <a class="news_card-link" href="https://h-hfl.jp/news">
+              <picture class="news_card-img">
+                <source media="(max-width:767px)" srcset="assets/images/common/sp-news-01.jpg 1x, assets/images/common/sp-news-01@2x.jpg 2x">
+                <img src="assets/images/common/news-01.jpg" srcset="assets/images/common/news-01.jpg 1x, assets/images/common/news-01@2x.jpg 2x" alt="" width="370" height="234" loading="lazy" decoding="async">
               </picture>
-              <div class="news_item">
-                <time datetime="2024-06-01" class="news_date">2024.06.01</time>
-                <p>お知らせの内容が表示されます</p>
-                <a href="https://h-hfl.jp/news">
-                  <p class="news_link">
-                  お知らせ詳細
-                  </p>
-                  <img src="assets/images/common/news-arrow.svg" alt="矢印">
-                </a>
-              </div>
-            </figure>
-        </div>
-        <div class="news_list-item">
-            <figure>
-              <picture>
-                <source media="(max-width:767px)" srcset="assets/images/common/sp-news.jpg 1x, assets/images/common/sp-news@2x.jpg 2x">
-                <img class="news_photo" src="assets/images/common/news.jpg" srcset="assets/images/common/news.jpg 1x, assets/images/common/news@2x.jpg 2x" alt="">
+              <p class="news_card-meta"><time datetime="2026-11-20">2026.11.20</time><span class="news_card-tag">新型車</span></p>
+              <p class="news_card-title">新型「SMT:HEV X」の先行予約受付を開始しました</p>
+            </a>
+          </li>
+          <li class="news_card">
+            <a class="news_card-link" href="https://h-hfl.jp/news">
+              <picture class="news_card-img">
+                <source media="(max-width:767px)" srcset="assets/images/common/sp-news-02.jpg 1x, assets/images/common/sp-news-02@2x.jpg 2x">
+                <img src="assets/images/common/news-02.jpg" srcset="assets/images/common/news-02.jpg 1x, assets/images/common/news-02@2x.jpg 2x" alt="" width="370" height="234" loading="lazy" decoding="async">
               </picture>
-              <div class="news_item">
-                <time datetime="2024-06-01" class="news_date">2024.06.01</time>
-                <p>お知らせの内容が表示されます</p>
-                <a href="https://h-hfl.jp/news">
-                  <p class="news_link">
-                  お知らせ詳細
-                  </p>
-                  <img src="assets/images/common/news-arrow.svg" alt="矢印">
-                </a>
-              </div>
-            </figure>
-        </div>
-        <div class="news_list-item">
-            <figure>
-              <picture>
-                <source media="(max-width:767px)" srcset="assets/images/common/sp-news.jpg 1x, assets/images/common/sp-news@2x.jpg 2x">
-                <img class="news_photo" src="assets/images/common/news.jpg" srcset="assets/images/common/news.jpg 1x, assets/images/common/news@2x.jpg 2x" alt="">
+              <p class="news_card-meta"><time datetime="2026-11-05">2026.11.05</time><span class="news_card-tag">イベント</span></p>
+              <p class="news_card-title">全国の販売店で「SMT 試乗フェア」を開催します（11/22〜12/7）</p>
+            </a>
+          </li>
+          <li class="news_card">
+            <a class="news_card-link" href="https://h-hfl.jp/news">
+              <picture class="news_card-img">
+                <source media="(max-width:767px)" srcset="assets/images/common/sp-news-03.jpg 1x, assets/images/common/sp-news-03@2x.jpg 2x">
+                <img src="assets/images/common/news-03.jpg" srcset="assets/images/common/news-03.jpg 1x, assets/images/common/news-03@2x.jpg 2x" alt="" width="370" height="234" loading="lazy" decoding="async">
               </picture>
-              <div class="news_item">
-                <time datetime="2024-06-01" class="news_date">2024.06.01</time>
-                <p>お知らせの内容が表示されます</p>
-                <a href="https://h-hfl.jp/news">
-                  <p class="news_link">
-                  お知らせ詳細
-                  </p>
-                  <img src="assets/images/common/news-arrow.svg" alt="矢印">
-                </a>
-              </div>
-            </figure>
-        </div>
-        <div class="news_list-item">
-            <figure>
-              <picture>
-                <source media="(max-width:767px)" srcset="assets/images/common/sp-news.jpg 1x, assets/images/common/sp-news@2x.jpg 2x">
-                <img class="news_photo" src="assets/images/common/news.jpg" srcset="assets/images/common/news.jpg 1x, assets/images/common/news@2x.jpg 2x" alt="">
+              <p class="news_card-meta"><time datetime="2026-10-18">2026.10.18</time><span class="news_card-tag">サービス</span></p>
+              <p class="news_card-title">SMT CONNECT アプリを更新。出発前の空調操作に対応しました</p>
+            </a>
+          </li>
+          <li class="news_card">
+            <a class="news_card-link" href="https://h-hfl.jp/news">
+              <picture class="news_card-img">
+                <source media="(max-width:767px)" srcset="assets/images/common/sp-news-04.jpg 1x, assets/images/common/sp-news-04@2x.jpg 2x">
+                <img src="assets/images/common/news-04.jpg" srcset="assets/images/common/news-04.jpg 1x, assets/images/common/news-04@2x.jpg 2x" alt="" width="370" height="234" loading="lazy" decoding="async">
               </picture>
-              <div class="news_item">
-                <time datetime="2024-06-01" class="news_date">2024.06.01</time>
-                <p>お知らせの内容が表示されます</p>
-                <a href="https://h-hfl.jp/news">
-                  <p class="news_link">
-                  お知らせ詳細
-                  </p>
-                  <img src="assets/images/common/news-arrow.svg" alt="矢印">
-                </a>
-              </div>
-            </figure>
-        </div>
+              <p class="news_card-meta"><time datetime="2026-09-30">2026.09.30</time><span class="news_card-tag">イベント</span></p>
+              <p class="news_card-title">秋の新車展示会に新型SMTを出展しました。ご来場ありがとうございました</p>
+            </a>
+          </li>
+        </ul>
       </div>
       <div class="container">
         <a class="list_link" href="https://h-hfl.jp/news">
@@ -456,7 +344,7 @@
             <a class="footercta-list-link" href="https://h-hfl.jp/reserve">
               <img src="assets/images/common/reserve_footer.svg" alt="">
               <span>
-                来場予約
+                試乗予約
               </span>
               <img src="assets/images/common/arrow_footer.svg" alt="">
             </a>
@@ -474,7 +362,7 @@
         </div>
       </div>
       <div class="footer_logo">
-          <a href="https://h-hfl.jp"><img src="assets/images/common/footer_logo.svg" alt=""></a>
+          <a href="https://h-hfl.jp"><img src="assets/images/common/footer_logo.svg" alt="サカモト自動車"></a>
       </div>
       <div class="footer_contents">
         <div class="container">
@@ -489,7 +377,7 @@
                 <li class="footer_nav-item"><a href="https://h-hfl.jp/safe">安全装備</a></li>
                 <li class="footer_nav-item"><a href="https://h-hfl.jp/option">オプション</a></li>
                 <li class="footer_nav-item"><a href="https://h-hfl.jp/news">お知らせ</a></li>
-                <li class="footer_nav-item"><a href="https://h-hfl.jp/reserve">来場予約</a></li>
+                <li class="footer_nav-item"><a href="https://h-hfl.jp/reserve">試乗予約</a></li>
                 <li class="footer_nav-item"><a href="https://h-hfl.jp/contact">資料請求</a></li>
               </ul>
             </nav>
@@ -506,6 +394,7 @@
       </div>
       <small class="footer_copyright">©サカモト自動車株式会社 All Rights Reserved</small>
   </footer>
+<p class="pf-notice" style="margin:0;padding:14px 16px 18px;text-align:center;font:12px/1.6 'Noto Sans JP',sans-serif;color:#999;background:#111;">※ このサイトはポートフォリオ用に制作した架空のサイトです。実在の企業・団体・商品とは関係ありません。</p>
   <div class="sp-homebar" id="js-sphomebar">
     <div class="safe-area">
       <ul class="sp-homebar_list">
@@ -513,7 +402,7 @@
           <a class="sp-homebar_list-link" href="https://h-hfl.jp/reserve">
             <img src="assets/images/common/reserve_fixed.svg" alt="">
             <span class="sp-homebar_list-item-link">
-              来場予約
+              試乗予約
             </span>
           </a>
         </li>
