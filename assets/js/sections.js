@@ -57,10 +57,15 @@
         trigger: root, start: 'top bottom+=100%', once: true,
         onEnter: function () { v.src = 'assets/videos/concept-night.mp4'; v.load(); }
       });
-      ScrollTrigger.create({
-        trigger: root, start: 'top bottom', end: 'bottom top',
-        onToggle: function (self) { if (self.isActive) play(); else v.pause(); }
-      });
+      // 「見えている間だけ再生」は、下のピン留めを作った後に登録する（startVideoToggle）。
+      // ScrollTrigger は作った順に位置を計算するため、先に作るとピンで伸びた長さが入らず、
+      // 文章 2/4 のあたりで動画が止まってしまう（実測：ピン 1800〜4770px に対し、終わりが 2700px）
+      var startVideoToggle = function () {
+        ScrollTrigger.create({
+          trigger: root, start: 'top bottom', end: 'bottom top',
+          onToggle: function (self) { if (self.isActive) play(); else v.pause(); }
+        });
+      };
       v.addEventListener('canplay', function () {
         var r = root.getBoundingClientRect();
         if (r.top < window.innerHeight && r.bottom > 0) play();   // 読み込みが入った後に届いた場合も再生
@@ -102,6 +107,7 @@
         .fromTo(slides[i], { autoAlpha: 0, y: MOVE }, { autoAlpha: 1, y: 0, duration: 0.3 }, at + 0.2);
     }
     tl.to({}, { duration: 0.25 }, n - 1);   // 最後の文章を読む余白
+    if (typeof startVideoToggle === 'function') startVideoToggle();
   })();
 
   /* ---------- 2. SMTの特徴 ---------- */

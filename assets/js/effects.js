@@ -317,19 +317,24 @@
   }
 
   // ヒーローの登場：車名が枠の下からせり上がり、ヘッダーと「SCROLL」の合図が遅れて出る
+  // 「SCROLL」の合図はサイトごとに選べる：<html data-scroll-cue="off"> で出さない（属性がなければ出す）
   var scrollCue = null;
+  var CUE = document.documentElement.getAttribute('data-scroll-cue') !== 'off';
   if (mv) {
-    scrollCue = document.createElement('div');
-    scrollCue.className = 'fx-scroll';
-    scrollCue.setAttribute('aria-hidden', 'true');
-    scrollCue.innerHTML = '<span>Scroll</span><i></i>';
-    mv.appendChild(scrollCue);
+    if (CUE) {
+      scrollCue = document.createElement('div');
+      scrollCue.className = 'fx-scroll';
+      scrollCue.setAttribute('aria-hidden', 'true');
+      scrollCue.innerHTML = '<span>Scroll</span><i></i>';
+      mv.appendChild(scrollCue);
+    }
     var intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
     var titlePic = mvTitle && mvTitle.querySelector('picture');
     if (titlePic) intro.from(titlePic, { yPercent: 105, duration: 1.6, clearProps: 'transform' }, 0.2);
-    intro.from('.header', { autoAlpha: 0, y: -16, duration: 1.2, clearProps: 'opacity,visibility,transform' }, 0.5)
-      .from(scrollCue, { autoAlpha: 0, duration: 1 }, 1.1)
-      .from('.mv-cta', { autoAlpha: 0, y: MOVE, duration: 1.2, clearProps: 'opacity,visibility,transform' }, 0.9);
+    if (scrollCue) intro.from(scrollCue, { autoAlpha: 0, duration: 1 }, 1.1);
+    intro.from('.header', { autoAlpha: 0, y: -16, duration: 1.2, clearProps: 'opacity,visibility,transform' }, 0.5);
+    var mvCta = document.querySelector('.mv-cta');   // ヒーロー内のボタンはサイトによって置かない
+    if (mvCta) intro.from(mvCta, { autoAlpha: 0, y: MOVE, duration: 1.2, clearProps: 'opacity,visibility,transform' }, 0.9);
   }
 
   /* ---------- PC / スマホで量を変える部分（幅が変わると自動で作り直し） ---------- */

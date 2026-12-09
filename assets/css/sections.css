@@ -25,11 +25,8 @@
   .header_nav-list { gap: 20px; }
   .header_nav-item a { white-space: nowrap; letter-spacing: .08em; }
 }
-/* フッターの3つのボタンも本文幅に収める */
-.footercta-list {
-  width: min(calc(100% - var(--gutter) * 2), var(--content));
-  margin-inline: auto;
-}
+/* フッターの試乗予約・資料請求は画面幅いっぱいの帯（中の文字は各半分の中央） */
+.footercta-list { width: 100%; }
 
 /* ---------- 2. コンセプト：画面いっぱい。スクロールで文章が切り替わる ---------- */
 .concept {
@@ -562,4 +559,48 @@ html.js-header .header.is-solid {
 @media (max-width: 1200px) {
   .section_mv { padding-left: var(--gutter); padding-right: var(--gutter); }
   .fx-scroll { display: none; }   /* 車名と重なるため。画面下の固定バーがあるので合図は不要 */
+}
+
+/* ============================================================================
+ 7. フッター：ロゴは左上（ヘッダーと同じ左の線・同じ高さ）。中央の大きなロゴはやめる
+   実測：LEXUS はフッターにロゴなし、Mercedes-Benz は左揃えの列、Porsche は最下部に
+   幅約210pxの小さな署名。どれも「大きなロゴを中央に置き、その下に左揃えの列」はしていない
+   ≥1101px … ロゴ｜リンク（3列）｜SNS（右）。著作権表示は左下
+   〜1100px … ロゴ → リンク（2列）→ SNS → 著作権表示。すべて左揃え
+============================================================================ */
+.footer .footer_contents { border-top: none; }
+.footer .footer_container {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  column-gap: 80px;
+  margin-top: 0;
+  padding-top: 72px;
+}
+.footer .footer_logo { display: block; margin: 0; }
+.footer .footer_logo img { display: block; height: 40px; width: auto; }
+.footer .footer_nav { width: auto; margin: 0; justify-self: start; }
+.footer .footer_nav-list { column-count: 3; column-gap: 64px; }
+.footer .sns span { display: block; }
+.footer .sns-list { justify-content: flex-start; gap: 28px; margin-top: 20px; }
+.footer .sns-list img { width: 22px; height: 22px; object-fit: contain; }
+.footer .footer_copyright {
+  display: block;
+  margin: 56px 0 0;
+  padding: 28px 0 32px;
+  border-top: 1px solid var(--line, rgba(255,255,255,.12));
+  text-align: left;
+}
+@media (max-width: 1100px) {
+  .footer { padding-top: 0; }
+  .footer .footer_container {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+    padding-top: 56px;
+  }
+  .footer .footer_logo img { height: 32px; }
+  .footer .footer_nav { justify-self: start; margin: 0; }
+  .footer .footer_nav-list { column-count: 2; column-gap: 48px; }
+  .footer .sns span { justify-content: flex-start; }
+  .footer .footer_copyright { margin: 40px 0 0; padding-bottom: 96px; }   /* 画面下の固定バーに隠れない */
 }
